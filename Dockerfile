@@ -65,8 +65,8 @@ ENV PYTHONUNBUFFERED=1 \
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
     CMD skill-seekers --version || exit 1
 
-# Default volumes
-VOLUME ["/data", "/configs", "/output"]
+# Note: Persistent storage is configured via Railway Volumes in the dashboard
+# VOLUME ["/data", "/configs", "/output"]
 
 # Expose MCP server port (HTTP mode)
 EXPOSE 8765
